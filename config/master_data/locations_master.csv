@@ -1,0 +1,6 @@
+location_code,location_name,country,lat,lon,aliases
+DE-EIN,Einbeck,DE,51.82,9.87,Einbeck|EINBECK|Einbek|Einb.
+DE-KWZ,Klein Wanzleben,DE,52.06,11.37,Klein Wanzleben|Kl. Wanzleben|KLEINWANZLEBEN
+DE-REG,Regensburg,DE,49.01,12.1,Regensburg|Rgb|REGENSBURG
+FR-CHR,Chartres,FR,48.44,1.49,Chartres|CHARTRES|Chartres (FR)
+PL-POZ,Poznan,PL,52.41,16.93,Poznan|Poznań|POZNAN

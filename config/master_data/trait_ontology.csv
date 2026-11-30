@@ -1,0 +1,11 @@
+trait_id,trait_name,crop,standard_unit,valid_min,valid_max,scale_type,description,aliases
+SB_RY,root_yield,sugar_beet,t/ha,20,140,continuous,"Clean root yield at harvest, adjusted to plot area",Rübenertrag|root yield|RY
+SB_SC,sugar_content,sugar_beet,%,12,22,continuous,Polarised sugar content of the root (lab),Zuckergehalt|sugar_pct|pol
+SB_PC,plant_count,sugar_beet,plants/plot,0,400,count,Established plants per plot after thinning,Bestand|plant stand
+SB_BO,bolting,sugar_beet,%,0,100,percent,Share of bolted plants per plot,Schosser|bolters
+SB_CLS,cercospora_score,sugar_beet,score 1-9,1,9,ordinal,"Cercospora leaf spot severity, 1 = no symptoms, 9 = fully affected",Cercospora|CLS
+SB_WSY,white_sugar_yield,sugar_beet,t/ha,2,25,derived,Derived: root_yield x sugar_content / 100,Bereinigter Zuckerertrag
+ZM_GY,grain_yield,maize,t/ha,4,18,continuous,Grain yield adjusted to 15.5 % moisture,YIELD|Kornertrag
+ZM_GM,grain_moisture,maize,%,15,40,continuous,Grain moisture at harvest,MOIST|Kornfeuchte
+ZM_PH,plant_height,maize,cm,150,350,continuous,Plant height to tassel tip,PH|Wuchshöhe
+ZM_LO,lodging,maize,%,0,100,percent,Share of lodged plants per plot,LODGING|Lager

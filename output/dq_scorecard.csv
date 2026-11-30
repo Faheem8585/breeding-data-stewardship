@@ -1,0 +1,13 @@
+rule_id,dimension,severity,description,owner,records_checked,records_failed,pass_rate
+DQ-C01,completeness,critical,"Observation has a usable value (not blank, NA, '-', '.', or the 999 sentinel)",Trial manager (site),1640,32,98.05
+DQ-C02,completeness,warning,Every sugar beet plot with a harvest record has a lab sugar result,Lab coordinator,1640,5,99.7
+DQ-V01,validity,critical,Value lies inside the plausible range defined in the trait ontology,Data steward,1640,8,99.51
+DQ-V02,validity,critical,Date can be parsed and falls within the trial season,Data steward,1640,0,100.0
+DQ-V03,validity,warning,Unit was inferred rather than declared by the source,Data steward,1640,53,96.77
+DQ-U01,uniqueness,warning,Exactly one record per plot x trait (identical re-uploads are removed),Data engineer,1640,24,98.54
+DQ-U02,uniqueness,critical,Duplicate plot x trait records do not carry conflicting values,Trial manager (site),1640,0,100.0
+DQ-R01,referential integrity,critical,Germplasm name resolves to an entry in the germplasm master,Germplasm curator,1640,12,99.27
+DQ-R02,referential integrity,warning,Germplasm resolved by fuzzy match: steward review required,Germplasm curator,1640,25,98.48
+DQ-R03,referential integrity,critical,Lab sample references a plot that exists in the field book,Lab coordinator,1640,1,99.94
+DQ-R04,referential integrity,critical,Location resolves to an entry in the location master,Data steward,1640,0,100.0
+DQ-K01,consistency,warning,Plot carries one germplasm across all of its records,Trial manager (site),1640,0,100.0

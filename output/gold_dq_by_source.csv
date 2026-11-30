@@ -1,0 +1,13 @@
+source_system,location_code,observations,quarantined,duplicates_removed,with_any_finding,usable_pct
+fieldbook,DE-EIN,216,7,0,19,96.8
+fieldbook,DE-KWZ,240,7,24,29,87.9
+fieldbook,FR-CHR,216,10,0,14,95.4
+fieldbook,PL-POZ,216,5,0,13,97.7
+legacy_maize,DE-EIN,180,6,0,6,96.7
+legacy_maize,DE-REG,180,15,0,15,91.7
+legacy_maize,FR-CHR,180,2,0,2,98.9
+lims,DE-EIN,54,0,0,3,100.0
+lims,DE-KWZ,54,0,0,0,100.0
+lims,FR-CHR,53,0,0,53,100.0
+lims,PL-POZ,50,0,0,1,100.0
+lims,unresolved,1,1,0,1,0.0

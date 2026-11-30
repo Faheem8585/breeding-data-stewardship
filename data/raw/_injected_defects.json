@@ -1,0 +1,446 @@
+[
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-EIN-P107|Bestand",
+  "defect": "missing_value",
+  "detail": "-"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-EIN-P108|Schosser",
+  "defect": "missing_value",
+  "detail": "-"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-EIN-P110|Bestand",
+  "defect": "missing_value",
+  "detail": "NA"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-EIN-P116|Cercospora",
+  "defect": "missing_value",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-EIN-P117|Cercospora",
+  "defect": "missing_value",
+  "detail": "-"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-EIN-P121|Bestand",
+  "defect": "missing_value",
+  "detail": "NA"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-EIN-P127",
+  "defect": "germplasm_typo",
+  "detail": "KWS-SB-l009"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-EIN-P130|Cercospora",
+  "defect": "out_of_range",
+  "detail": "10"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-EIN-P151",
+  "defect": "germplasm_typo",
+  "detail": "KWS-SB-l007"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-EIN-P153",
+  "defect": "germplasm_typo",
+  "detail": "KWS-SB-l016"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P117|Cercospora",
+  "defect": "missing_value",
+  "detail": "-"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P119|Cercospora",
+  "defect": "missing_value",
+  "detail": "-"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P135|Cercospora",
+  "defect": "out_of_range",
+  "detail": "10"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P144|Cercospora",
+  "defect": "missing_value",
+  "detail": "-"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P152|Rübenertrag",
+  "defect": "out_of_range",
+  "detail": "-76.1"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-FR-CHR-P106|Bestand",
+  "defect": "missing_value",
+  "detail": "NA"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-FR-CHR-P110|Cercospora",
+  "defect": "missing_value",
+  "detail": "-"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-FR-CHR-P125|Bestand",
+  "defect": "missing_value",
+  "detail": "999"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-FR-CHR-P125|Schosser",
+  "defect": "missing_value",
+  "detail": "-"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-FR-CHR-P128|Schosser",
+  "defect": "missing_value",
+  "detail": "NA"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-FR-CHR-P131|Cercospora",
+  "defect": "missing_value",
+  "detail": "-"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-FR-CHR-P132|Cercospora",
+  "defect": "out_of_range",
+  "detail": "10"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-FR-CHR-P141|Rübenertrag",
+  "defect": "missing_value",
+  "detail": "NA"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-FR-CHR-P141|Schosser",
+  "defect": "missing_value",
+  "detail": "NA"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-FR-CHR-P152",
+  "defect": "germplasm_typo",
+  "detail": "KWS-SB-l009"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-FR-CHR-P152|Rübenertrag",
+  "defect": "missing_value",
+  "detail": "999"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-PL-POZ-P103|Bestand",
+  "defect": "missing_value",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-PL-POZ-P110|Cercospora",
+  "defect": "out_of_range",
+  "detail": "12"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-PL-POZ-P121",
+  "defect": "germplasm_typo",
+  "detail": "KWS-SB-l012"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-PL-POZ-P135|Rübenertrag",
+  "defect": "missing_value",
+  "detail": "-"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-PL-POZ-P139|Rübenertrag",
+  "defect": "missing_value",
+  "detail": "-"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-PL-POZ-P147|Rübenertrag",
+  "defect": "missing_value",
+  "detail": ""
+ },
+ {
+  "source": "lims",
+  "record_key": "L2025-00215",
+  "defect": "orphan_sample",
+  "detail": "SB2025-P9L-P9OZ-P9153"
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P151|Bestand",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P154|Bestand",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P135|Schosser",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P145|Bestand",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P104|Cercospora",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P128|Cercospora",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P146|Schosser",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P119|Bestand",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P152|Bestand",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P135|Cercospora",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P140|Cercospora",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P108|Schosser",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P148|Schosser",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P103|Bestand",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P117|Cercospora",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P145|Rübenertrag",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P144|Rübenertrag",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P105|Schosser",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P139|Schosser",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P117|Schosser",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P147|Schosser",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P136|Schosser",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P120|Cercospora",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "fieldbook",
+  "record_key": "SB2025-DE-KWZ-P107|Bestand",
+  "defect": "duplicate_record",
+  "detail": ""
+ },
+ {
+  "source": "lims",
+  "record_key": "SB2025-PL-POZ-P140",
+  "defect": "missing_lab_result",
+  "detail": ""
+ },
+ {
+  "source": "lims",
+  "record_key": "SB2025-PL-POZ-P152",
+  "defect": "missing_lab_result",
+  "detail": ""
+ },
+ {
+  "source": "lims",
+  "record_key": "SB2025-FR-CHR-P131",
+  "defect": "missing_lab_result",
+  "detail": ""
+ },
+ {
+  "source": "lims",
+  "record_key": "SB2025-PL-POZ-P116",
+  "defect": "missing_lab_result",
+  "detail": ""
+ },
+ {
+  "source": "legacy_maize",
+  "record_key": "ZM25EIN102",
+  "defect": "unknown_germplasm",
+  "detail": "KWS-ZM-2009X"
+ },
+ {
+  "source": "legacy_maize",
+  "record_key": "ZM25EIN113|YIELD_DT_HA",
+  "defect": "missing_value",
+  "detail": "."
+ },
+ {
+  "source": "legacy_maize",
+  "record_key": "ZM25EIN304|PH_M",
+  "defect": "missing_value",
+  "detail": "."
+ },
+ {
+  "source": "legacy_maize",
+  "record_key": "ZM25REG108|MOIST",
+  "defect": "missing_value",
+  "detail": ""
+ },
+ {
+  "source": "legacy_maize",
+  "record_key": "ZM25REG115|PH_M",
+  "defect": "missing_value",
+  "detail": "."
+ },
+ {
+  "source": "legacy_maize",
+  "record_key": "ZM25REG204|MOIST",
+  "defect": "missing_value",
+  "detail": "."
+ },
+ {
+  "source": "legacy_maize",
+  "record_key": "ZM25REG212|YIELD_DT_HA",
+  "defect": "missing_value",
+  "detail": "."
+ },
+ {
+  "source": "legacy_maize",
+  "record_key": "ZM25REG304|PH_M",
+  "defect": "missing_value",
+  "detail": "n/a"
+ },
+ {
+  "source": "legacy_maize",
+  "record_key": "ZM25REG308",
+  "defect": "unknown_germplasm",
+  "detail": "KWS-ZM-2001X"
+ },
+ {
+  "source": "legacy_maize",
+  "record_key": "ZM25REG311|PH_M",
+  "defect": "missing_value",
+  "detail": ""
+ },
+ {
+  "source": "legacy_maize",
+  "record_key": "ZM25REG315|MOIST",
+  "defect": "missing_value",
+  "detail": "n/a"
+ },
+ {
+  "source": "legacy_maize",
+  "record_key": "ZM25CHR113|MOIST",
+  "defect": "out_of_range",
+  "detail": "230.6"
+ },
+ {
+  "source": "legacy_maize",
+  "record_key": "ZM25CHR312|MOIST",
+  "defect": "out_of_range",
+  "detail": "270.2"
+ }
+]
