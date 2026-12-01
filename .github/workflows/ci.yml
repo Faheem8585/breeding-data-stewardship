@@ -1,12 +1,21 @@
-name: ci
+name: CI
+
 on:
   push:
   pull_request:
+  schedule:
+    - cron: "17 5 * * 1"     # weekly run, like a production data pipeline during the season
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  pipeline:
+  test-and-run:
+    name: Lint, validate, run, test (py${{ matrix.python }})
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python: ["3.10", "3.12"]
     steps:
@@ -14,17 +23,42 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: pip install -e ".[dev]"
-      - run: ruff check src tests
-      - run: bds generate
-      - run: bds validate
+          cache: pip
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check src tests
+      - name: Generate season data
+        run: bds generate
+      - name: Validate contracts against delivered files
+        run: bds validate
       - name: Run pipeline (fails the build if a quality gate fails)
         run: bds run
-      - run: pytest
-      - name: Data catalogue is up to date with config
+      - name: Tests
+        run: pytest -o addopts="" -q
+      - name: Data catalogue is in sync with config
         run: bds docs && git diff --exit-code docs/generated/
-      - uses: actions/upload-artifact@v4
+      - name: Job summary
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          p = pathlib.Path("output/run_manifest.json")
+          if not p.exists():
+              print("Pipeline did not produce a manifest."); raise SystemExit
+          s = json.loads(p.read_text())["summary"]
+          print(f"### Pipeline run `{s['run_id']}`\n")
+          print("| Metric | Value |\n|---|---|")
+          for k in ("sources_loaded", "bronze_rows", "silver_observations", "usable_pct", "quarantined",
+                    "review_items", "low_precision_trials", "duration_s"):
+              print(f"| {k} | {s[k]} |")
+          print("\n| Quality gate | Value | Threshold | Result |\n|---|---|---|---|")
+          for g in s["gates"]:
+              print(f"| {g['gate']} | {g['value']} | {g['threshold']} | {'PASS' if g['passed'] else 'FAIL'} |")
+          PY
+      - name: Upload deliverables
         if: matrix.python == '3.12'
+        uses: actions/upload-artifact@v4
         with:
           name: pipeline-output
           path: |
@@ -32,3 +66,4 @@ jobs:
             output/breeder_report.xlsx
             output/run_manifest.json
             output/steward_review_queue.csv
+            output/exports/
