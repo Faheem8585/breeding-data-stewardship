@@ -55,9 +55,16 @@ def suggest_mappings(columns: list[dict], ontology: pd.DataFrame, crop: str | No
         return {}
     try:
         import anthropic
-    except ImportError:
-        log.warning("anthropic package not installed; skipping AI suggestions")
-        return {}
+    except ImportError:          # a client can still be injected (tests, custom gateways)
+        anthropic = None
+        if client is None:
+            log.warning("anthropic package not installed (pip install '.[ai]'); skipping AI suggestions")
+            return {}
+    # Exception classes resolve to () when the SDK is absent: `except ()` matches nothing.
+    auth_err = anthropic.AuthenticationError if anthropic else ()
+    rate_err = anthropic.RateLimitError if anthropic else ()
+    status_err = anthropic.APIStatusError if anthropic else ()
+    conn_err = anthropic.APIConnectionError if anthropic else ()
     traits = ontology if crop is None else ontology[ontology.crop == crop]
     targets = [f"field:{f}" for f in canonical_fields if f != "record_key"] + \
               [f"trait:{t}" for t in traits.index] + ["ignore"]
@@ -81,16 +88,16 @@ def suggest_mappings(columns: list[dict], ontology: pd.DataFrame, crop: str | No
             system=SYSTEM,
             messages=[{"role": "user", "content": prompt}],
         )
-    except anthropic.AuthenticationError:
+    except auth_err:
         log.warning("no valid Anthropic credentials; skipping AI suggestions")
         return {}
-    except anthropic.RateLimitError:
+    except rate_err:
         log.warning("Anthropic rate limit reached; skipping AI suggestions")
         return {}
-    except anthropic.APIStatusError as exc:
+    except status_err as exc:
         log.warning("Anthropic API error %s; skipping AI suggestions", exc.status_code)
         return {}
-    except anthropic.APIConnectionError:
+    except conn_err:
         log.warning("could not reach the Anthropic API; skipping AI suggestions")
         return {}
     except TypeError:  # raised by the SDK when no credentials are configured at all
