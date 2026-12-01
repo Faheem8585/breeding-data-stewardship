@@ -51,7 +51,7 @@
   "source": "fieldbook",
   "record_key": "SB2025-DE-KWZ-P101",
   "defect": "germplasm_typo",
-  "detail": "KWS-SB-l007"
+  "detail": "BR-SB-l007"
  },
  {
   "source": "fieldbook",
@@ -105,7 +105,7 @@
   "source": "fieldbook",
   "record_key": "SB2025-DE-KWZ-P154",
   "defect": "germplasm_typo",
-  "detail": "KWS-SB-l012"
+  "detail": "BR-SB-l012"
  },
  {
   "source": "fieldbook",
@@ -177,7 +177,7 @@
   "source": "fieldbook",
   "record_key": "SB2025-PL-POZ-P109",
   "defect": "germplasm_typo",
-  "detail": "KWS-SB-l010"
+  "detail": "BR-SB-l010"
  },
  {
   "source": "fieldbook",
@@ -195,7 +195,7 @@
   "source": "fieldbook",
   "record_key": "SB2025-PL-POZ-P137",
   "defect": "germplasm_typo",
-  "detail": "KWS-SB-l008"
+  "detail": "BR-SB-l008"
  },
  {
   "source": "fieldbook",
@@ -399,7 +399,7 @@
   "source": "legacy_maize",
   "record_key": "ZM25EIN102",
   "defect": "unknown_germplasm",
-  "detail": "KWS-ZM-2013X"
+  "detail": "BR-ZM-2013X"
  },
  {
   "source": "legacy_maize",
@@ -441,7 +441,7 @@
   "source": "legacy_maize",
   "record_key": "ZM25REG102",
   "defect": "unknown_germplasm",
-  "detail": "KWS-ZM-2006X"
+  "detail": "BR-ZM-2006X"
  },
  {
   "source": "legacy_maize",

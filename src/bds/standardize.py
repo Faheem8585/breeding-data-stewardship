@@ -36,12 +36,12 @@ def fold(text: str) -> str:
 
 
 def normalise_code(name: str) -> str:
-    """'kws_sb 1002 ' -> 'KWS-SB-1002';  'SB1002' -> 'KWS-SB-1002'."""
+    """'br_sb 1002 ' -> 'BR-SB-1002';  'SB1002' -> 'BR-SB-1002'."""
     s = re.sub(r"[\s_]+", "-", str(name).strip().upper())
     s = re.sub(r"-+", "-", s).strip("-")
     m = re.fullmatch(r"(SB|ZM)-?(\d{4})", s)
     if m:
-        s = f"KWS-{m.group(1)}-{m.group(2)}"
+        s = f"BR-{m.group(1)}-{m.group(2)}"
     return s
 
 
@@ -99,8 +99,8 @@ class MasterData:
         if (crop, norm) in self._by_synonym:
             return Resolution(self._by_synonym[(crop, norm)], "synonym")
         # Fuzzy matching only *suggests*. A suggestion is auto-accepted only when the code
-        # has the same length (one mistyped character). 'KWS-ZM-2009X' may be a new line
-        # and must never be merged into KWS-ZM-2009 without a curator's decision.
+        # has the same length (one mistyped character). 'BR-ZM-2009X' may be a new line
+        # and must never be merged into BR-ZM-2009 without a curator's decision.
         pool = [n for (c, n) in self._by_name if c == crop]
         best = difflib.get_close_matches(norm, pool, n=2, cutoff=self.fuzzy_cutoff)
         if best:

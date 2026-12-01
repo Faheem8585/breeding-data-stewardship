@@ -28,7 +28,7 @@ bds run                                 # the fixed names now resolve automatica
 |---|---|---|
 | `accept` | the suggestion is right (typo) | – |
 | `map` | it is a different spelling of an existing entry, e.g. `ZM01` | accepted name, e.g. `STD-ZM-01` |
-| `register` | it is a genuinely new line, e.g. `KWS-ZM-2013X` | optional accepted name |
+| `register` | it is a genuinely new line, e.g. `BR-ZM-2013X` | optional accepted name |
 | `reject` | the site must correct its record | – |
 | `alias` | (location) a new spelling of a known site | location code, e.g. `DE-EIN` |
 

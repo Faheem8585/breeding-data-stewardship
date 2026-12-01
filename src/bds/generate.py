@@ -30,9 +30,9 @@ SEED = 42
 SEASON = 2025
 
 # --------------------------------------------------------------------------- master data
-SB_ENTRIES = [f"KWS-SB-{n}" for n in range(1001, 1017)]          # 16 candidates
+SB_ENTRIES = [f"BR-SB-{n}" for n in range(1001, 1017)]          # 16 candidates
 SB_CHECKS = ["STD-SB-01", "STD-SB-02"]                             # 2 commercial checks
-ZM_ENTRIES = [f"KWS-ZM-{n}" for n in range(2001, 2014)]          # 13 candidates
+ZM_ENTRIES = [f"BR-ZM-{n}" for n in range(2001, 2014)]          # 13 candidates
 ZM_CHECKS = ["STD-ZM-01", "STD-ZM-02"]
 
 LOCATIONS = [
@@ -247,7 +247,7 @@ def build_partner(rng: random.Random, nrng: np.random.Generator, inj: Injector, 
             ry = 70 + effects["genetic"][g] + nrng.normal(0, 4)            # t/ha
             sc = 17.2 + effects["sugar"][g] - 0.08 * effects["genetic"][g] + nrng.normal(0, 0.35)
             cls = int(np.clip(round(2.5 + effects["cls"][g] + nrng.normal(0, 0.7)), 1, 9))
-            name = g if not inj.hit(0.3) else rng.choice([g.replace("-", " "), g.lower(), g.replace("KWS-", "")])
+            name = g if not inj.hit(0.3) else rng.choice([g.replace("-", " "), g.lower(), g.replace("BR-", "")])
             harvest: object = pd.Timestamp(SEASON, 10, 1) + pd.Timedelta(days=rng.randint(0, 6))
             if inj.hit(0.02):
                 harvest = "TBC"

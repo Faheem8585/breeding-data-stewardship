@@ -43,7 +43,7 @@ data from four such sources and makes the result reliable enough to base selecti
 What the data showed, and what to do about it: [`docs/06_findings_and_recommendations.md`](docs/06_findings_and_recommendations.md).
 Two examples:
 - A partner lab reports sugar content as a fraction, which would make white sugar yield 100× too small.
-- Unregistered experimental codes like `KWS-ZM-2013X` would be merged into their parent line by naive fuzzy matching.
+- Unregistered experimental codes like `BR-ZM-2013X` would be merged into their parent line by naive fuzzy matching.
 
 ## CI/CD
 

@@ -61,7 +61,7 @@ trait_map = spark.createDataFrame(
 
 def norm_code(c):
     c = F.regexp_replace(F.upper(F.trim(c)), r"[\s_]+", "-")
-    return F.regexp_replace(c, r"^(SB|ZM)-?(\d{4})$", "KWS-$1-$2")
+    return F.regexp_replace(c, r"^(SB|ZM)-?(\d{4})$", "BR-$1-$2")
 
 fb = (spark.table(f"{CATALOG}.bronze.fieldbook_raw")
       .join(trait_map, "Merkmal", "left")

@@ -13,28 +13,28 @@ def md():
 
 
 @pytest.mark.parametrize("raw,expected", [
-    ("kws_sb 1002 ", "KWS-SB-1002"), ("SB1002", "KWS-SB-1002"), ("KWS--ZM-2001", "KWS-ZM-2001"),
+    ("br_sb 1002 ", "BR-SB-1002"), ("SB1002", "BR-SB-1002"), ("BR--ZM-2001", "BR-ZM-2001"),
 ])
 def test_normalise_code(raw, expected):
     assert normalise_code(raw) == expected
 
 
 def test_germplasm_resolution_methods(md):
-    assert md.resolve_germplasm("KWS-SB-1001", "sugar_beet").method == "exact"
-    assert md.resolve_germplasm("kws-sb-1001", "sugar_beet").method == "synonym"
+    assert md.resolve_germplasm("BR-SB-1001", "sugar_beet").method == "exact"
+    assert md.resolve_germplasm("br-sb-1001", "sugar_beet").method == "synonym"
     assert md.resolve_germplasm("sb1001", "sugar_beet").method == "normalised"
-    typo = md.resolve_germplasm("KWS-SB-l001", "sugar_beet")
+    typo = md.resolve_germplasm("BR-SB-l001", "sugar_beet")
     assert typo.method == "fuzzy" and typo.germplasm_id is not None
 
 
 def test_fuzzy_never_merges_a_longer_code(md):
-    """'KWS-ZM-2009X' may be a new line; it must not silently become KWS-ZM-2009."""
-    r = md.resolve_germplasm("KWS-ZM-2009X", "maize")
-    assert r.germplasm_id is None and r.candidate == "KWS-ZM-2009"
+    """'BR-ZM-2009X' may be a new line; it must not silently become BR-ZM-2009."""
+    r = md.resolve_germplasm("BR-ZM-2009X", "maize")
+    assert r.germplasm_id is None and r.candidate == "BR-ZM-2009"
 
 
 def test_resolution_respects_crop(md):
-    assert md.resolve_germplasm("KWS-SB-1001", "maize").germplasm_id is None
+    assert md.resolve_germplasm("BR-SB-1001", "maize").germplasm_id is None
 
 
 @pytest.mark.parametrize("alias", ["EINBECK", "Einb.", "Einbek", "Poznań", "Kl. Wanzleben", "Norwich UK"])

@@ -13,7 +13,7 @@ is too imprecise to rank entries.
 | # | Finding | Evidence | Impact |
 |---|---|---|---|
 | F1 | **Germplasm names are typed, not picked.** 23 % of field book, 28 % of partner and 32 % of maize spreadsheet names are not in accepted form. 97.5 % resolve automatically; 17 observations needed a fuzzy match (letter `l` for digit `1`) and 24 could not be matched safely. | DQ-R01, DQ-R02 | Wrong or missing entries in comparisons; the check `ZM01`/`ZM02` shorthand silently drops check plots. |
-| F2 | **Unregistered experimental codes** (`KWS-ZM-2006X`, `-2013X`) appear in trial data. A naive fuzzy match would have merged them into their parent lines. | DQ-R01 | Two genotypes mixed in one mean could change a selection decision. |
+| F2 | **Unregistered experimental codes** (`BR-ZM-2006X`, `-2013X`) appear in trial data. A naive fuzzy match would have merged them into their parent lines. | DQ-R01 | Two genotypes mixed in one mean could change a selection decision. |
 | F3 | **Partner lab reports sugar content as a fraction.** All 53 FR-CHR results arrive as 0.17–0.20. | DQ-V03 | Without the rule, white sugar yield at FR-CHR would be 100× too small. |
 | F4 | **Duplicate upload at DE-KWZ** (24 rows), currently identical, so removed safely. | DQ-U01 | If a correction is uploaded as an append, conflicting values will appear. |
 | F5 | **Mixed conventions inside files**: three date formats, dt/ha in one rep, kg/plot from the CRO, sentinels `999`, `NA`, `-`; one CRO harvest date "TBC". | DQ-C01, DQ-V01, DQ-V02 | 33 values missing, 13 out of range, 4 undated; each needs a site check. |
@@ -35,11 +35,11 @@ is too imprecise to rank entries.
    queue shrinks every season. *Owner: germplasm curator, supported by the steward.*
 
 ## Breeding signal, once data is clean
-- Sugar beet: KWS-SB-1013 leads at 105.9 % of checks for white sugar yield across 5 locations, driven by high sugar
+- Sugar beet: BR-SB-1013 leads at 105.9 % of checks for white sugar yield across 5 locations, driven by high sugar
   content (18.8 %), with moderate Cercospora susceptibility (4.1).
-- KWS-SB-1003 combines 103.3 % of checks with good Cercospora resistance (2.7): a candidate for high-pressure
+- BR-SB-1003 combines 103.3 % of checks with good Cercospora resistance (2.7): a candidate for high-pressure
   regions such as FR-CHR.
-- Maize: KWS-ZM-2004 at 116.0 % of checks, but with the highest grain moisture of the top three (25.2 %). Compare
+- Maize: BR-ZM-2004 at 116.0 % of checks, but with the highest grain moisture of the top three (25.2 %). Compare
   maturity before advancing.
 
 *All data is synthetic; the numbers demonstrate the method, not real varieties.*
