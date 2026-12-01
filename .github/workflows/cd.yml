@@ -1,6 +1,11 @@
 name: CD
 
-# Runs only after CI succeeded on main: publish the dashboard and ship the container.
+# Runs only after CI succeeded on main.
+#   release  - always: publishes the dashboard, Excel report and run manifest as the
+#              "latest" GitHub Release (works for private and public repositories)
+#   docker   - always: builds the image, runs the full pipeline inside it, pushes to GHCR
+#   pages    - only for a public repository with Pages enabled (Settings > Pages >
+#              Source: GitHub Actions); otherwise skipped, so CD stays green
 on:
   workflow_run:
     workflows: [CI]
@@ -9,14 +14,16 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: cd-${{ github.ref }}
+  group: cd-main
   cancel-in-progress: false
 
 jobs:
-  build-site:
-    name: Build dashboard site
+  build:
+    name: Build deliverables
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    outputs:
+      run_id: ${{ steps.summary.outputs.run_id }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -26,22 +33,56 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -e .
-      - run: bds generate && bds run
-      - name: Assemble site
+      - name: Run pipeline
+        run: bds generate && bds run
+      - name: Assemble site and release assets
+        id: summary
         run: |
           mkdir -p site/downloads
           cp output/data_quality_dashboard.html site/index.html
-          cp output/breeder_report.xlsx output/run_manifest.json output/steward_review_queue.csv site/downloads/
-          cp output/gold_entry_performance.csv output/trial_quality.csv output/dq_scorecard.csv site/downloads/
+          cp output/breeder_report.xlsx output/run_manifest.json output/steward_review_queue.csv \
+             output/gold_entry_performance.csv output/trial_quality.csv output/dq_scorecard.csv site/downloads/
           touch site/.nojekyll
+          echo "run_id=$(python -c "import json;print(json.load(open('output/run_manifest.json'))['summary']['run_id'])")" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-assets
+          path: |
+            site/index.html
+            site/downloads/
 
-  deploy-pages:
-    name: Deploy to GitHub Pages
-    needs: build-site
+  release:
+    name: Publish latest release
+    needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-assets
+          path: assets
+      - name: Replace the rolling "latest" release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          cp assets/index.html assets/data_quality_dashboard.html
+          gh release delete latest --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh release create latest --repo "$GITHUB_REPOSITORY" --target "$SHA" \
+            --title "Pipeline output (run ${{ needs.build.outputs.run_id }})" \
+            --notes "Deliverables from the latest green build of main (commit ${SHA::7}). Open data_quality_dashboard.html in a browser; breeder_report.xlsx is the Excel report for breeders." \
+            assets/data_quality_dashboard.html assets/downloads/*
+
+  pages:
+    name: Deploy dashboard to GitHub Pages
+    needs: build
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    continue-on-error: true          # Pages may not be enabled yet; never block delivery on it
     permissions:
       pages: write
       id-token: write
@@ -53,8 +94,8 @@ jobs:
         uses: actions/deploy-pages@v4
 
   docker:
-    name: Build & push container image
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    name: Build, test & push container image
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -77,7 +118,7 @@ jobs:
           context: .
           load: true
           tags: bds:test
-      - name: Smoke test the image (runs the full pipeline with quality gates)
+      - name: Smoke test (full pipeline with quality gates inside the image)
         run: docker run --rm bds:test
       - name: Push
         uses: docker/build-push-action@v6

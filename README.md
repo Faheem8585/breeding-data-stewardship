@@ -5,7 +5,7 @@ analysis-ready data, and keeps it that way season after season.**
 
 [![CI](https://github.com/Faheem8585/breeding-data-stewardship/actions/workflows/ci.yml/badge.svg)](https://github.com/Faheem8585/breeding-data-stewardship/actions/workflows/ci.yml) [![CD](https://github.com/Faheem8585/breeding-data-stewardship/actions/workflows/cd.yml/badge.svg)](https://github.com/Faheem8585/breeding-data-stewardship/actions/workflows/cd.yml) ![tests](https://img.shields.io/badge/tests-69%20passing-brightgreen) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![sql](https://img.shields.io/badge/SQL-DuckDB%20%7C%20Databricks-orange)
 
-**Live dashboard (rebuilt by CD on every green build): https://faheem8585.github.io/breeding-data-stewardship/**
+**Latest pipeline output (rebuilt by CD on every green build):** [dashboard and Excel report](https://github.com/Faheem8585/breeding-data-stewardship/releases/tag/latest) · [live dashboard](https://faheem8585.github.io/breeding-data-stewardship/)
 
 Breeding decisions depend on data from field books, laboratories, legacy spreadsheets and external partners. Each
 source has its own names, units, formats and habits. This project integrates one season of sugar beet and maize trial
@@ -55,12 +55,14 @@ flowchart LR
   end
   CI -->|green on main| CD
   subgraph CD["CD (cd.yml)"]
-    S[build dashboard site] --> GP[GitHub Pages]
+    S[run pipeline, build deliverables] --> RL[GitHub Release: dashboard + Excel]
+    S --> GP[GitHub Pages]
     B[docker build] --> ST[smoke test: full run in container] --> GH[push to ghcr.io]
   end
 ```
 
-A failed quality gate fails CI, and CD never publishes data that failed its gates. Each CI run writes a job summary
+A failed quality gate fails CI, and CD never publishes data that failed its gates. CD publishes the dashboard,
+Excel report and run manifest as the rolling `latest` release and, when the repository is public, to GitHub Pages. Each CI run writes a job summary
 (metrics and gate results) and keeps the dashboard, Excel report and star schema as build artifacts.
 
 ```bash

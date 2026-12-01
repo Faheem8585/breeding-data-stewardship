@@ -25,8 +25,8 @@ the delivered file, whose checksum is in the manifest.
 ## Scheduling
 - **CI** (`.github/workflows/ci.yml`): on every push, pull request and weekly: lint, validate, run (fails on a gate),
   tests, catalogue check; job summary with metrics and gate results; deliverables kept as build artifacts.
-- **CD** (`.github/workflows/cd.yml`): after green CI on `main`: rebuilds the dashboard and publishes it to GitHub
-  Pages with the Excel report and CSVs as downloads; builds the Docker image, runs the full pipeline inside it as a
+- **CD** (`.github/workflows/cd.yml`): after green CI on `main`: rebuilds the deliverables and publishes them as the
+  rolling `latest` GitHub Release (and to GitHub Pages when the repository is public); builds the Docker image, runs the full pipeline inside it as a
   smoke test, then pushes it to `ghcr.io`.
 - **Docker**: `docker build -t bds . && docker run --rm -v $PWD/data:/app/data -v $PWD/output:/app/output bds`
 - **Databricks**: `databricks/01_breeding_medallion.py` as a Workflow task; same contracts and SQL models.
