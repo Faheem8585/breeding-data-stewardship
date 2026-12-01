@@ -1,0 +1,26 @@
+# Data contract: external contract research organisation (CRO), UK sugar beet trial.
+# Drafted with `bds onboard data/raw/partner_cro_sugarbeet_2025.xlsx --name partner_cro`
+# and completed by the steward (plot area, kg/plot unit) - no code change was needed.
+source_system: partner_cro
+version: 1.0
+owner: External partner (CRO) via trial coordinator
+description: Season results workbook from the partner. One row per plot, English headers, yield in kg per plot.
+file: data/raw/partner_cro_sugarbeet_2025.xlsx
+format: {type: excel, sheet: Results}
+crop: sugar_beet
+role: field
+layout: wide
+plot_area_m2: 10.8          # harvested plot area, needed to convert kg/plot to t/ha
+fields:
+  plot_id: Plot No
+  trial_id: Trial
+  location: Site
+  germplasm: Variety
+  rep: Block
+  date: Harvest date
+traits:
+  Root yield (kg/plot): {trait_id: SB_RY, unit: kg/plot}
+  Sugar (%): {trait_id: SB_SC, unit: "%"}
+  Cercospora (1-9): {trait_id: SB_CLS, unit: score 1-9}
+  Bolters (%): {trait_id: SB_BO, unit: "%"}
+date_formats: ["%Y-%m-%d", "%Y-%m-%d %H:%M:%S", "%d/%m/%Y"]

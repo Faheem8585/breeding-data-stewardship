@@ -1,8 +1,0 @@
-obs_id,record_key,plot_id,source_system,rule_id,detail,dimension,severity,owner,action
-1105,ZM25EIN102|YIELD_DT_HA,ZM25EIN102,legacy_maize,DQ-R01,"'KWS-ZM-2009X' (closest: KWS-ZM-2009, not auto-merged)",referential integrity,critical,Germplasm curator,Quarantine; register the line in the master or correct the name
-1333,ZM25REG114|YIELD_DT_HA,ZM25REG114,legacy_maize,DQ-R01,'ZM02',referential integrity,critical,Germplasm curator,Quarantine; register the line in the master or correct the name
-1429,ZM25REG308|YIELD_DT_HA,ZM25REG308,legacy_maize,DQ-R01,"'KWS-ZM-2001X' (closest: KWS-ZM-2001, not auto-merged)",referential integrity,critical,Germplasm curator,Quarantine; register the line in the master or correct the name
-42,SB2025-PL-POZ-P121|Rübenertrag,SB2025-PL-POZ-P121,fieldbook,DQ-R02,'KWS-SB-l012' -> KWS-SB-1012 (score 0.909),referential integrity,warning,Germplasm curator,"Confirm the match; if correct, add the spelling as a documented synonym"
-46,SB2025-DE-EIN-P153|Rübenertrag,SB2025-DE-EIN-P153,fieldbook,DQ-R02,'KWS-SB-l016' -> KWS-SB-1016 (score 0.909),referential integrity,warning,Germplasm curator,"Confirm the match; if correct, add the spelling as a documented synonym"
-363,SB2025-DE-EIN-P127|Rübenertrag,SB2025-DE-EIN-P127,fieldbook,DQ-R02,'KWS-SB-l009' -> KWS-SB-1009 (score 0.909),referential integrity,warning,Germplasm curator,"Confirm the match; if correct, add the spelling as a documented synonym"
-425,SB2025-DE-EIN-P151|Cercospora,SB2025-DE-EIN-P151,fieldbook,DQ-R02,'KWS-SB-l007' -> KWS-SB-1007 (score 0.909),referential integrity,warning,Germplasm curator,"Confirm the match; if correct, add the spelling as a documented synonym"

@@ -1,4 +1,11 @@
-pandas>=2.0
+pandas>=2.1
 numpy>=1.26
 duckdb>=1.0
-pytest>=8.0
+pyyaml>=6.0
+openpyxl>=3.1
+pyarrow>=14
+# optional: AI-assisted onboarding (bds onboard --ai)
+anthropic>=0.80
+# development
+pytest>=8
+ruff>=0.6

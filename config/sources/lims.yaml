@@ -1,0 +1,18 @@
+# Data contract: quality laboratory (LIMS), root quality per sample
+source_system: lims
+version: 1.0
+owner: Quality laboratory (lab coordinator)
+description: Export after each analysis batch. One row per sample; plot identity comes from the field book.
+file: data/raw/lims_root_quality_2025.csv
+format: {type: csv, sep: ",", encoding: utf-8}
+crop: sugar_beet
+role: lab
+layout: wide
+fields:
+  record_key: sample_id
+  plot_id: plot_ref
+  date: analysis_date
+inherit_from_plot: true     # trial, location, germplasm and rep are taken from the field source
+traits:
+  sugar_pct: {trait_id: SB_SC, unit: "%", infer_fraction: true}
+date_formats: ["%Y-%m-%d"]

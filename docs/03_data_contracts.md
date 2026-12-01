@@ -27,3 +27,16 @@ visible in the dashboard rather than discovered in an analysis.
 | `ENTRY_NAME` registered before sowing; no local suffixes | DQ-R01 |
 | Yield in dt/ha at 15.5 % moisture, height in metres (converted on load) | conversion table |
 | Missing = blank cell (not `n/a`, `.`) | DQ-C01 |
+
+## Partner CRO workbook (owner: external partner via trial coordinator)
+| Clause | Rule |
+|---|---|
+| Sheet `Results`, one row per plot; columns as in `config/sources/partner_cro.yaml` | DQ-S00 |
+| Harvested plot area stated (yield is delivered in kg per plot) | `plot_area_m2`, DQ-V04 |
+| Harvest date is a real date, not "TBC" | DQ-V02 |
+| Variety names from the shared germplasm list | DQ-R01, DQ-R02 |
+
+## How a contract is enforced
+The YAML files in `config/sources/` *are* the contracts: `bds validate` checks every delivered file against its
+contract before a run, a breach is recorded as DQ-S00 and blocks publication through the `max_schema_errors` gate,
+and the contract version is stored on every observation (`contract_version`).

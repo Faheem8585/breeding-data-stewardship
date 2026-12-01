@@ -1,0 +1,47 @@
+# Global pipeline configuration. Everything that a steward or analyst may need to
+# change between seasons lives here or in the source contracts - not in code.
+project: Breeding Data Stewardship
+season:
+  year: 2025
+  start: 2025-03-01
+  end: 2025-12-31
+
+paths:                       # relative to the project root
+  sources: config/sources
+  master_data: config/master_data
+  rules: config/dq_rules.yaml
+  output: output
+
+germplasm_matching:
+  fuzzy_cutoff: 0.90         # difflib ratio needed for a suggestion
+  auto_accept_same_length_only: true   # never auto-merge codes that add/remove characters
+
+missing_tokens: ["", "na", "n/a", "nan", "none", "-", ".", "999", "-999", "#n/a"]
+
+unit_aliases:                # spelling used by a source -> canonical unit
+  "Pfl./Parzelle": plants/plot
+  "1-9": score 1-9
+  "0-9": score 1-9
+  "t ha-1": t/ha
+  percent: "%"
+
+unit_conversions:            # canonical raw unit -> standard unit
+  - {from: dt/ha, to: t/ha, factor: 0.1}
+  - {from: kg/ha, to: t/ha, factor: 0.001}
+  - {from: m, to: cm, factor: 100}
+  - {from: fraction, to: "%", factor: 100}
+  - {from: kg/plot, to: t/ha, per_plot_area: true}   # factor = 10 / plot_area_m2 from the contract
+
+statistics:
+  outlier_robust_z: 3.5      # |value - median| / (1.4826 * MAD) within trial x trait
+  min_reps: 2
+  cv_warning_pct:            # trial precision threshold per trait (default otherwise)
+    default: 15
+    SB_RY: 12
+    SB_SC: 5
+    ZM_GY: 12
+
+quality_gates:               # the run fails (exit code 2) if any gate fails
+  min_usable_pct: 90
+  max_quarantined_pct: 6
+  max_schema_errors: 0

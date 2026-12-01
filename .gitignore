@@ -1,4 +1,10 @@
 __pycache__/
 *.pyc
+*.egg-info/
 .pytest_cache/
-output/*.duckdb
+.ruff_cache/
+build/
+output/*
+!output/.gitkeep
+config/sources/_drafts/
+config/master_data/changelog.csv

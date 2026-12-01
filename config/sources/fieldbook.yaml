@@ -1,0 +1,27 @@
+# Data contract: digital field book, sugar beet field traits
+source_system: fieldbook
+version: 1.2
+owner: Sugar beet field trials (site trial managers)
+description: Weekly export of the digital field book. One row per plot x trait, German labels.
+file: data/raw/fieldbook_export_sugarbeet_2025.csv
+format: {type: csv, sep: ";", encoding: utf-8}
+crop: sugar_beet
+role: field                 # field sources define plots; lab sources attach to them
+layout: long
+fields:                     # canonical field -> source column
+  plot_id: Parzelle
+  trial_id: Versuch
+  location: Standort
+  germplasm: Sorte
+  rep: Wdh
+  date: Datum
+long:
+  trait_column: Merkmal
+  value_column: Wert
+  unit_column: Einheit
+  traits:                   # source label -> trait ontology id
+    Rübenertrag: SB_RY
+    Bestand: SB_PC
+    Schosser: SB_BO
+    Cercospora: SB_CLS
+date_formats: ["%d.%m.%Y", "%Y-%m-%d", "%m/%d/%Y"]

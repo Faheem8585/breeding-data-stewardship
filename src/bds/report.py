@@ -33,7 +33,10 @@ border-radius:4px}.row:hover{background:var(--track)}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);
 vertical-align:top}th{color:var(--text-2);font-weight:600}td.n{text-align:right;font-variant-numeric:tabular-nums}
 .tbl{overflow-x:auto}td:first-child,.tag{white-space:nowrap}.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:999px;border:1px solid var(--rule)}
-.tag.critical::before{content:"\\25B2 ";color:var(--crit)}.tag.warning::before{content:"\\25CF ";color:var(--warn)}
+.tag.critical::before{content:"\\25B2 ";color:var(--crit)}.tag.ok::before{content:"\\2713 ";color:var(--good)}
+.gate.pass{border-left:4px solid var(--good)}.gate.fail{border-left:4px solid var(--crit)}
+.gates{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--text-2)}.gates li{margin:2px 0}
+code{font-size:12px;background:var(--track);padding:1px 4px;border-radius:4px}.tag.warning::before{content:"\\25CF ";color:var(--warn)}
 details summary{cursor:pointer;color:var(--accent);font-size:13px;margin-top:8px}
 #tip{position:fixed;pointer-events:none;background:var(--text);color:var(--surface);font-size:12px;padding:6px 8px;
 border-radius:6px;max-width:280px;opacity:0;transition:opacity .1s;z-index:10}
@@ -101,33 +104,43 @@ def table(df: pd.DataFrame, numeric: set[str] = frozenset(), tags: set[str] = fr
 
 
 def build_report(results: dict, path: Path) -> None:
-    s, issues, card = results["silver_observations"], results["dq_issues"], results["dq_scorecard"]
+    issues, card = results["dq_issues"], results["dq_scorecard"]
     perf, by_src, summ = results["gold_entry_performance"], results["gold_dq_by_source"], results["summary"]
+    tq, queue = results["trial_quality"], results["review_queue"]
     gm = summ["germplasm_match"]
-    auto = sum(v for k, v in gm.items() if k in ("exact", "synonym", "normalised"))
-    review = issues[issues.rule_id.isin(["DQ-R01", "DQ-R02", "DQ-R04"])].drop_duplicates(["rule_id", "detail"])
+    named = {k: v for k, v in gm.items() if k not in ("inherited", "orphan")}
+    auto = sum(v for k, v in named.items() if k in ("exact", "synonym", "normalised"))
+
+    gate_ok = summ["gates_passed"]
+    gate_items = "".join(
+        f'<li><span class="tag {"ok" if g["passed"] else "critical"}">{"pass" if g["passed"] else "fail"}</span> '
+        f'{esc(g["gate"])}: {esc(g["value"])} (required {esc(g["threshold"])})</li>' for g in summ["gates"])
+    banner = (f'<section class="card gate {"pass" if gate_ok else "fail"}"><h2>'
+              f'{"✓ Quality gates passed: data released to analysis" if gate_ok else "✕ Quality gate failed: do not publish"}'
+              f'</h2><ul class="gates">{gate_items}</ul></section>')
 
     kpis = [
-        (f"{summ['bronze_rows']:,}", "raw records from 3 source systems"),
+        (f"{summ['bronze_rows']:,}", f"raw records from {summ['sources_loaded']} source systems"),
         (f"{summ['silver_observations']:,}", "standardised observations"),
         (f"{summ['usable_pct']}%", "usable for analysis"),
         (f"{summ['quarantined']}", "observations quarantined"),
-        (f"{100 * auto / sum(gm.values()):.1f}%", "germplasm names resolved without review"),
-        (f"{len(review)}", "items in steward review queue"),
+        (f"{100 * auto / max(sum(named.values()), 1):.1f}%", "germplasm names resolved without review"),
+        (f"{summ['review_items']}", "decisions waiting for the steward"),
     ]
-    kpi_html = "".join(f'<div class="kpi"><div class="v">{v}</div><div class="l">{esc(l)}</div></div>' for v, l in kpis)
+    kpi_html = "".join(f'<div class="kpi"><div class="v">{v}</div><div class="l">{esc(label)}</div></div>' for v, label in kpis)
 
     c = card[card.records_failed > 0].sort_values("records_failed", ascending=False)
     rule_rows = bar_rows([(f"{r.rule_id} · {r.dimension}", r.records_failed, SEV_COLOR[r.severity],
-                           f"{r.rule_id} ({r.severity}): {r.description}. Owner: {r.owner}. "
-                           f"Pass rate {r.pass_rate}%") for r in c.itertuples()])
+                           f"{r.rule_id} ({r.severity}): {r.description}. Owner: {r.owner}.")
+                          for r in c.itertuples()])
 
     src_rows = bar_rows([(f"{r.source_system} · {r.location_code}", r.usable_pct, "var(--s1)",
                           f"{r.observations} observations, {r.quarantined} quarantined, "
                           f"{r.duplicates_removed} duplicates removed")
                          for r in by_src.itertuples()], max_value=100, fmt="{:.1f}%")
 
-    qs = by_src.groupby("source_system")[["observations", "quarantined"]].sum().sort_values("quarantined", ascending=False)
+    qs = by_src.groupby("source_system")[["observations", "quarantined"]].sum().sort_values("quarantined",
+                                                                                         ascending=False)
     src_q_rows = bar_rows([(k, r.quarantined, "var(--s1)", f"{r.quarantined} of {r.observations} observations "
                             f"({100 * r.quarantined / r.observations:.1f}%)") for k, r in qs.iterrows()])
 
@@ -136,28 +149,39 @@ def build_report(results: dict, path: Path) -> None:
         "exact": "Name identical to the accepted name in the master",
         "synonym": "Matched a documented synonym",
         "normalised": "Matched after normalising case, spaces, underscores and prefixes",
-        "fuzzy": "One-character typo, auto-matched but sent to the curator for confirmation",
+        "fuzzy": "One-character typo: auto-matched, sent to the curator for confirmation",
         "unresolved": "No safe match: quarantined until registered or corrected"}[k]) for k in order])
+
+    key_traits = tq[tq.trait_id.isin(["SB_RY", "ZM_GY"])].sort_values(["trait_id", "cv_pct"], ascending=[True, False])
+    tq_rows = bar_rows([(f"{r.trial_id} · {r.trait_name}", r.cv_pct,
+                         "var(--warn)" if r.status != "ok" else "var(--s1)",
+                         f"CV {r.cv_pct}% (limit {r.cv_limit_pct}%) · repeatability {r.repeatability} · "
+                         f"{r.n_entries} entries, {r.n_obs} plots · {r.status}")
+                        for r in key_traits.itertuples()], fmt="{:.1f}%")
 
     sb = perf[(perf.crop == "sugar_beet")].sort_values("wsy_pct_of_checks", ascending=False)
     sb_rows = diverging_rows([(r.accepted_name + (" (check)" if r.entry_type == "check" else ""), r.wsy_pct_of_checks,
                                f"White sugar yield {r.white_sugar_yield_t_ha} t/ha · root yield "
                                f"{r.root_yield_pct_of_checks}% of checks · sugar {r.sugar_content_pct}% · "
                                f"Cercospora {r.cercospora_score} · {r.n_locations} locations, {r.n_plots:.0f} plots")
-                              for r in sb.itertuples()])
+                              for r in sb.itertuples() if pd.notna(r.wsy_pct_of_checks)])
     zm = perf[perf.crop == "maize"].sort_values("grain_yield_pct_of_checks", ascending=False)
     zm_rows = diverging_rows([(r.accepted_name + (" (check)" if r.entry_type == "check" else ""),
                                r.grain_yield_pct_of_checks,
                                f"Grain yield {r.grain_yield_t_ha} t/ha · moisture {r.grain_moisture_pct}% · "
-                               f"{r.n_locations} locations, {r.n_plots:.0f} plots") for r in zm.itertuples()])
+                               f"{r.n_locations} locations, {r.n_plots:.0f} plots") for r in zm.itertuples()
+                              if pd.notna(r.grain_yield_pct_of_checks)])
 
-    review_tbl = table(review[["rule_id", "severity", "source_system", "record_key", "detail", "owner"]]
-                       .rename(columns={"record_key": "first record"}), tags={"severity"})
+    review_tbl = table(queue[["item_id", "kind", "rule_id", "severity", "raw_value", "suggestion", "n_observations",
+                              "source_systems"]], numeric={"n_observations"}, tags={"severity"})
     quarantine = (issues[issues.severity == "critical"].drop_duplicates("obs_id")
                   [["rule_id", "severity", "source_system", "record_key", "detail", "action"]])
     q_tbl = table(quarantine, tags={"severity"})
-    card_tbl = table(card[["rule_id", "dimension", "severity", "description", "owner", "records_failed", "pass_rate"]],
-                     numeric={"records_failed", "pass_rate"}, tags={"severity"})
+    card_tbl = table(card[["rule_id", "dimension", "severity", "description", "owner", "records_failed"]],
+                     numeric={"records_failed"}, tags={"severity"})
+    tq_tbl = table(tq[["trial_id", "trait_name", "n_entries", "n_obs", "mean", "cv_pct", "cv_limit_pct",
+                       "repeatability", "status"]],
+                   numeric={"n_entries", "n_obs", "mean", "cv_pct", "cv_limit_pct", "repeatability"})
     sb_tbl = table(sb[["accepted_name", "entry_type", "n_locations", "white_sugar_yield_t_ha", "wsy_pct_of_checks",
                        "root_yield_pct_of_checks", "sugar_content_pct", "cercospora_score"]],
                    numeric={"n_locations", "white_sugar_yield_t_ha", "wsy_pct_of_checks",
@@ -165,12 +189,18 @@ def build_report(results: dict, path: Path) -> None:
     zm_tbl = table(zm[["accepted_name", "entry_type", "n_locations", "grain_yield_t_ha",
                        "grain_yield_pct_of_checks", "grain_moisture_pct"]],
                    numeric={"n_locations", "grain_yield_t_ha", "grain_yield_pct_of_checks", "grain_moisture_pct"})
+    def low_note(trait: str) -> str:
+        low = tq[(tq.status != "ok") & tq.trait_id.eq(trait)]
+        return "" if low.empty else (" Low-precision trial(s) " + ", ".join(low.trial_id)
+                                     + " are included; read rankings with caution.")
 
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Breeding Data Quality</title>
 <style>{CSS}</style></head><body><main>
 <h1>Breeding trial data: quality &amp; performance</h1>
-<p class="sub">Season 2025 · sugar beet and maize · synthetic data · built by the breeding-data-stewardship pipeline</p>
+<p class="sub">Season {summ['season']} · sugar beet and maize · {summ['sources_loaded']} source systems ·
+run <code>{esc(summ['run_id'])}</code> · synthetic data</p>
+{banner}
 <div class="kpis">{kpi_html}</div>
 
 <div class="grid">
@@ -179,7 +209,7 @@ def build_report(results: dict, path: Path) -> None:
 <div class="legend"><span><span class="sw" style="background:var(--crit)"></span>▲ Critical: quarantined</span>
 <span><span class="sw" style="background:var(--warn)"></span>● Warning: review</span></div>
 {rule_rows}
-<details><summary>Rule catalogue (all 12 rules)</summary>{card_tbl}</details></section>
+<details><summary>Rule catalogue ({len(card)} rules)</summary>{card_tbl}</details></section>
 
 <section class="card"><h2>Usable observations by source and site</h2>
 <p class="sub">Share that reaches the gold layer: not quarantined and not a duplicate.</p>
@@ -188,32 +218,40 @@ def build_report(results: dict, path: Path) -> None:
 
 <div class="grid">
 <section class="card"><h2>How germplasm names were resolved</h2>
-<p class="sub">Observations by match method against the germplasm master.</p>
+<p class="sub">Field observations by match method against the germplasm master.</p>
 {gm_rows}</section>
-<section class="card"><h2>Biggest problems by source</h2>
-<p class="sub">Observations quarantined per source system.</p>
-{src_q_rows}</section>
+<section class="card"><h2>Trial precision (yield traits)</h2>
+<p class="sub">Residual CV % per trial. Yellow = above the limit set in pipeline.yaml. Hover for repeatability.</p>
+<div class="legend"><span><span class="sw" style="background:var(--s1)"></span>Within limit</span>
+<span><span class="sw" style="background:var(--warn)"></span>● Low precision</span></div>
+{tq_rows}<details><summary>All traits</summary>{tq_tbl}</details></section>
 </div>
 
-<section class="card"><h2>What the steward has to do</h2>
-<p class="sub">One line per distinct name or location problem, with the accountable role.</p>
+<section class="card"><h2>Steward decisions needed</h2>
+<p class="sub">One line per distinct naming problem. Fill <code>decision</code> in
+<code>steward_review_queue.csv</code>, then run <code>bds review apply</code>: the fix is written to master data
+with an audit trail and applies to every future file.</p>
 {review_tbl}</section>
 
 <section class="card"><h2>Sugar beet: white sugar yield relative to checks</h2>
-<p class="sub">Mean of % of check mean per location, across 4 locations. Centre line = 100 % (check level), axis ±20 %.</p>
+<p class="sub">Mean of % of check mean per location. Centre line = 100 % (check level), axis ±20 %.{esc(low_note('SB_RY'))}</p>
 <div class="legend"><span><span class="sw" style="background:var(--s1)"></span>Above checks</span>
 <span><span class="sw" style="background:var(--neg)"></span>Below checks</span></div>
 {sb_rows}<details><summary>Table view</summary>{sb_tbl}</details></section>
 
 <section class="card"><h2>Maize: grain yield relative to checks</h2>
-<p class="sub">Mean of % of check mean per location, across 3 locations. Read together with grain moisture (table): later
-maturity often buys yield.</p>
+<p class="sub">Mean of % of check mean per location. Read together with grain moisture (table): later maturity often
+buys yield.{esc(low_note('ZM_GY'))}</p>
 <div class="legend"><span><span class="sw" style="background:var(--s1)"></span>Above checks</span>
 <span><span class="sw" style="background:var(--neg)"></span>Below checks</span></div>
 {zm_rows}<details><summary>Table view</summary>{zm_tbl}</details></section>
 
+<div class="grid">
+<section class="card"><h2>Quarantined by source</h2>{src_q_rows}</section>
 <section class="card"><h2>Quarantine log</h2><p class="sub">Observations held back from analysis, with the agreed
 resolution path.</p><details><summary>Show {len(quarantine)} observations</summary>{q_tbl}</details></section>
-<footer>All data is synthetic and generated for demonstration. Germplasm codes, sites and values are fictitious.</footer>
+</div>
+<footer>Run {esc(summ['run_id'])} · configuration {esc(summ['config_fingerprint'])} · {summ['duration_s']} s ·
+input checksums in run_manifest.json. All data is synthetic; germplasm codes, sites and values are fictitious.</footer>
 </main><div id="tip" role="tooltip"></div><script>{JS}</script></body></html>"""
     path.write_text(doc, encoding="utf-8")

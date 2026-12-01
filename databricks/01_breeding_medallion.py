@@ -14,7 +14,8 @@
 # MAGIC | gold   | `breeding.gold.plot_traits`             | plot                           |
 # MAGIC | gold   | `breeding.gold.entry_performance`       | crop x germplasm               |
 # MAGIC
-# MAGIC Not executed in this repository; the local DuckDB pipeline is the tested reference.
+# MAGIC Not executed in this repository; the local DuckDB pipeline (`bds run`) is the tested
+# MAGIC reference. Source contracts in `config/sources/*.yaml` drive both versions.
 
 # COMMAND ----------
 from pyspark.sql import functions as F
@@ -38,6 +39,8 @@ def land(file, sep, name):
 land("fieldbook_export_sugarbeet_2025.csv", ";", "fieldbook")
 land("lims_root_quality_2025.csv", ",", "lims")
 land("legacy_maize_trials_2025.csv", ",", "legacy_maize")
+# Excel sources (partner CRO) are converted to CSV on landing, or read with the
+# spark-excel library: format("com.crealytics.spark.excel").option("dataAddress", "'Results'!A1")
 
 # COMMAND ----------
 # MAGIC %md ## Silver: map to the observation model
@@ -96,9 +99,18 @@ issues = (obs.select("*",
 issues.write.mode("overwrite").saveAsTable(f"{CATALOG}.silver.dq_issues")
 
 # COMMAND ----------
-# MAGIC %md ## Gold: same SQL models as `sql/` (Spark SQL dialect is compatible)
+# MAGIC %md ## Gold: the same SQL models as `sql/` (run in file-name order)
+# MAGIC The DuckDB-specific `dmean` macro maps to `avg(CAST(x AS DECIMAL(18,6)))` in Spark SQL.
 
 # COMMAND ----------
-for model in ["gold_plot_traits", "gold_entry_performance", "gold_dq_by_source"]:
-    sql_text = open(f"../sql/{model}.sql").read().replace("CREATE OR REPLACE TABLE ", f"CREATE OR REPLACE TABLE {CATALOG}.gold.")
-    print(f"-- would run {model}")  # spark.sql(sql_text) once silver tables carry quarantine flags
+import glob, os
+for path in sorted(glob.glob("../sql/*.sql")):
+    text = open(path).read()
+    text = text.replace("CREATE OR REPLACE TABLE ", f"CREATE OR REPLACE TABLE {CATALOG}.gold.")
+    print(f"-- {os.path.basename(path)}")
+    # spark.sql(text)  # enable once silver carries the quarantine flags from the quality job
+
+# COMMAND ----------
+# MAGIC %md ## Scheduling
+# MAGIC Run as a Databricks Workflow: task 1 `bds validate` (fails fast on a contract breach),
+# MAGIC task 2 this notebook, task 3 `bds run` quality gates; notify the data steward on failure.

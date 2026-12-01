@@ -1,0 +1,23 @@
+# Data contract: legacy maize spreadsheet (to be retired after migration)
+source_system: legacy_maize
+version: 0.9
+owner: Maize breeding (legacy spreadsheet)
+description: End-of-season spreadsheet export. One row per plot, traits as columns, older unit conventions.
+file: data/raw/legacy_maize_trials_2025.csv
+format: {type: csv, sep: ",", encoding: utf-8}
+crop: maize
+role: field
+layout: wide
+fields:
+  plot_id: PLOT
+  location: LOC
+  germplasm: ENTRY_NAME
+  rep: REP
+  date: HARVEST_DATE
+trial_id_template: "ZM{season}-{location_code}"   # the file has no trial column
+traits:
+  YIELD_DT_HA: {trait_id: ZM_GY, unit: dt/ha}
+  MOIST: {trait_id: ZM_GM, unit: "%"}
+  PH_M: {trait_id: ZM_PH, unit: m}
+  LODGING: {trait_id: ZM_LO, unit: "%"}
+date_formats: ["%m/%d/%Y"]

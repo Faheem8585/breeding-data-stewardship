@@ -1,0 +1,34 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests
+      - run: bds generate
+      - run: bds validate
+      - name: Run pipeline (fails the build if a quality gate fails)
+        run: bds run
+      - run: pytest
+      - name: Data catalogue is up to date with config
+        run: bds docs && git diff --exit-code docs/generated/
+      - uses: actions/upload-artifact@v4
+        if: matrix.python == '3.12'
+        with:
+          name: pipeline-output
+          path: |
+            output/data_quality_dashboard.html
+            output/breeder_report.xlsx
+            output/run_manifest.json
+            output/steward_review_queue.csv
